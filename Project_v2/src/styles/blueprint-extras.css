@@ -1,0 +1,46 @@
+/* Blueprint extras: reveal on scroll, north arrow, technology tags, print sheet.
+   Import in main.jsx after blueprint-sections.css:
+   import './styles/blueprint-extras.css' */
+
+/* ---------- Reveal on scroll: items below the first screen wait, then restart their animation ---------- */
+.bp-wait { opacity: 0; animation: none !important; }
+.bp-wait::before, .bp-wait::after { animation: none !important; }
+
+/* ---------- Education: north arrow on the site plan ---------- */
+.bp-plan { position: relative; }
+.bp-north { position: absolute; top: -56px; right: 0; width: 36px; height: 48px; animation: bp-spin-in 1s ease-out 0.8s both; }
+.bp-north path { fill: none; stroke: var(--bp-accent); stroke-width: 2; stroke-linejoin: round; }
+.bp-north text { fill: var(--bp-ink); font-size: 13px; font-weight: 700; }
+
+/* ---------- Learning: technology tags ---------- */
+.bp-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+.bp-tags li { padding: 2px 10px; border: 1px solid var(--bp-ink); font-size: 0.95rem; animation: bp-pop 0.4s ease-out both; animation-delay: calc(var(--i, 0) * 50ms + 300ms); }
+.bp-tags li:hover { border-color: var(--bp-accent); color: var(--bp-accent); }
+
+/* ---------- Print: a plain white sheet ---------- */
+@media print {
+  [data-sheet] {
+    --bp-ink: #000 !important;
+    --bp-muted: #333 !important;
+    --bp-line: #999 !important;
+    --bp-accent: #000 !important;
+    --bp-ground: #fff !important;
+    background: none !important;
+    color: #000 !important;
+    min-height: 0 !important;
+  }
+  [data-sheet] * { animation: none !important; transition: none !important; box-shadow: none !important; }
+  [data-sheet] .site.bp-frame { margin: 0; border: 1px solid #000; min-height: 0; }
+  [data-sheet] .site.bp-frame::before,
+  [data-sheet] .site-header::after,
+  [data-sheet] .menu-button,
+  [data-sheet] .lang-switcher,
+  [data-sheet] .skip-link,
+  .bp-mark, .bp-north { display: none !important; }
+  [data-sheet] a { color: #000 !important; text-decoration: underline; }
+  [data-sheet] .site-main a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; }
+  [data-sheet] .button { background: none !important; border: 1px solid #000 !important; color: #000 !important; }
+  .bp-wait { opacity: 1 !important; }
+  .bp-parts li, .bp-block, .bp-layer, .bp-notes li { break-inside: avoid; }
+}
+@media (max-width: 719px) { .bp-north { display: none; } }

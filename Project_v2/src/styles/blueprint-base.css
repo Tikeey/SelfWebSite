@@ -1,0 +1,144 @@
+/* Blueprint design system v2: tokens + skin for the existing class names.
+   Replace the whole content of src/styles/blueprint-base.css with this file.
+   New classes use the bp- prefix. Scoped to [data-sheet], so unthemed pages keep the old look. */
+
+:root {
+  --bp-ground: #17375E;
+  --bp-ink: #F2F6FB;
+  --bp-muted: #C3CEDD;
+  --bp-line: rgba(242, 246, 251, 0.5);
+  --bp-grid: rgba(255, 255, 255, 0.08);
+  --bp-grid-size: 32px;
+  --bp-accent: #FF8A3D;
+  --bp-font: system-ui, 'Segoe UI', Arial, sans-serif;
+}
+
+/* One accent per sheet; contrast on the ground 5.1:1 to 7.5:1 (checked) */
+[data-sheet="home"] { --bp-accent: #FF8A3D; }
+[data-sheet="education"] { --bp-accent: #5FD1E8; }
+[data-sheet="achievements"] { --bp-accent: #F2C14E; }
+[data-sheet="projects"] { --bp-accent: #7BE0A4; }
+[data-sheet="learning"] { --bp-accent: #B9A3FF; }
+[data-sheet="interests"] { --bp-accent: #FF8F7A; }
+[data-sheet="contact"] { --bp-accent: #FF8A3D; }
+
+/* Sheet: ground colour and grid paper */
+[data-sheet] {
+  min-height: 100vh;
+  background-color: var(--bp-ground);
+  background-image:
+    linear-gradient(var(--bp-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bp-grid) 1px, transparent 1px);
+  background-size: var(--bp-grid-size) var(--bp-grid-size);
+  color: var(--bp-ink);
+  font-family: var(--bp-font);
+  font-size: 17px;
+  line-height: 1.55;
+}
+[data-sheet] a { color: var(--bp-ink); text-underline-offset: 3px; }
+[data-sheet] a:hover { color: var(--bp-accent); }
+[data-sheet] :focus-visible { outline: 3px solid var(--bp-accent); outline-offset: 3px; }
+[data-sheet] h1 { font-weight: 300; letter-spacing: -0.02em; line-height: 1.05; font-size: clamp(36px, 6vw, 72px); }
+[data-sheet] h2 { font-weight: 400; font-size: clamp(22px, 3vw, 30px); }
+[data-sheet] .lead { color: var(--bp-muted); }
+[data-sheet] .site-main p { max-width: 68ch; }
+
+/* Frame around the whole site */
+[data-sheet] .site.bp-frame {
+  position: relative;
+  min-height: calc(100vh - 48px);
+  margin: 24px;
+  border: 2px solid var(--bp-ink);
+  background: transparent;
+}
+
+/* Header */
+[data-sheet] .site-header { position: relative; background: transparent; border-bottom: 1px solid var(--bp-line); }
+[data-sheet] .site-header-inner { max-width: none; padding: 24px 40px; }
+[data-sheet] .site-name { color: var(--bp-ink); }
+[data-sheet] .site-name:hover { color: var(--bp-accent); }
+/* Signature motion: the accent line draws once on load and on language change */
+[data-sheet] .site-header::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 2px;
+  background: var(--bp-accent);
+  transform-origin: left;
+  animation: bp-draw 1.2s ease-out both;
+}
+@keyframes bp-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Navigation tabs */
+[data-sheet] .menu-button { background: transparent; color: var(--bp-ink); border: 1px solid var(--bp-ink); border-radius: 0; }
+[data-sheet] .menu-button:hover { background: rgba(255, 255, 255, 0.1); }
+[data-sheet] .nav-list { justify-content: flex-start; gap: 8px 22px; }
+[data-sheet] .nav-link { padding: 0 0 4px; border-radius: 0; background: transparent; color: var(--bp-ink); border-bottom: 2px solid transparent; }
+[data-sheet] .nav-link:hover { background: transparent; color: var(--bp-accent); }
+[data-sheet] .nav-link.active { background: transparent; color: var(--bp-ink); font-weight: 700; border-bottom-color: var(--bp-accent); }
+
+/* Language switcher: current language is a filled tag in the accent colour */
+[data-sheet] .lang-link { color: var(--bp-ink); border-radius: 0; }
+[data-sheet] .lang-link[aria-current='true'] { background: var(--bp-accent); color: var(--bp-ground); }
+[data-sheet] .lang-sep { color: var(--bp-line); }
+
+/* Main area */
+[data-sheet] .site-main { max-width: none; margin: 0; padding: 48px 40px 0; }
+
+/* Buttons, cards, notes (generic skin; section-specific drawings come later) */
+[data-sheet] .button { background: var(--bp-accent); color: var(--bp-ground); border: 2px solid var(--bp-accent); border-radius: 0; font-weight: 700; }
+[data-sheet] .button:hover { background: transparent; color: var(--bp-accent); transform: none; }
+[data-sheet] .card { background: transparent; border: 1px solid var(--bp-ink); border-radius: 0; }
+[data-sheet] .note { background: rgba(255, 255, 255, 0.06); border-left: 4px solid var(--bp-accent); border-radius: 0; color: var(--bp-ink); }
+[data-sheet] .date { color: var(--bp-muted); }
+[data-sheet] .skip-link { background: var(--bp-accent); color: var(--bp-ground); border-radius: 0; }
+
+/* Language chooser links (when the chooser is themed later) */
+[data-sheet] .chooser-sub { color: var(--bp-muted); }
+[data-sheet] .chooser-link { background: transparent; border: 1px solid var(--bp-ink); border-radius: 0; color: var(--bp-ink); }
+[data-sheet] .chooser-link:hover { background: var(--bp-accent); color: var(--bp-ground); transform: none; }
+
+/* Footer with the title block in the bottom-right corner of the frame */
+[data-sheet] .site-footer { background: transparent; border-top: 1px solid var(--bp-line); margin-top: 48px; padding: 0; }
+[data-sheet] .site-footer-inner {
+  max-width: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  padding: 24px 0 0 40px;
+}
+[data-sheet] .footer-copyright { color: var(--bp-muted); }
+.bp-titleblock {
+  box-sizing: border-box;
+  width: min(380px, 100%);
+  margin: 0;
+  border-top: 2px solid var(--bp-ink);
+  border-left: 2px solid var(--bp-ink);
+  font-size: 14px;
+}
+.bp-titleblock div { display: flex; border-bottom: 1px solid var(--bp-line); }
+.bp-titleblock div:last-child { border-bottom: 0; }
+.bp-titleblock dt { flex: 0 0 110px; padding: 8px 12px; border-right: 1px solid var(--bp-line); }
+.bp-titleblock dd { margin: 0; padding: 8px 12px; }
+.bp-titleblock .bp-status { color: var(--bp-accent); }
+
+/* Dimension line under a heading (use as a block with a label inside) */
+.bp-dimension { display: flex; align-items: center; gap: 12px; max-width: 620px; margin-top: 20px; font-size: 15px; }
+.bp-dimension::before,
+.bp-dimension::after { content: ""; flex: 1; border-top: 1px solid var(--bp-ink); }
+
+/* Phones */
+@media (max-width: 719px) {
+  [data-sheet] .site.bp-frame { margin: 12px; min-height: calc(100vh - 24px); }
+  [data-sheet] .site-header-inner { padding: 16px; }
+  [data-sheet] .site-main { padding: 24px 16px 0; }
+  [data-sheet] .site-footer-inner { padding: 20px 0 0 16px; }
+  .bp-titleblock { width: 100%; border-left: 0; }
+}
+
+/* Reduced motion: no animation, no transitions */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
